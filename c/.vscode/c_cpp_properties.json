@@ -1,0 +1,21 @@
+{
+    "enableConfigurationSquiggles": true,
+    "configurations": [
+        {
+            "name": "Bazel C23",
+            "includePath": [
+                "${workspaceFolder}/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c23",
+            "intelliSenseMode": "${default}",
+            "macFrameworkPath": [
+                "/System/Library/Frameworks",
+                "/Library/Frameworks"
+            ]
+        }
+    ],
+    "env": {},
+    "version": 4
+}

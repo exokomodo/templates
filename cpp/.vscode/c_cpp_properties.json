@@ -2,7 +2,7 @@
     "enableConfigurationSquiggles": true,
     "configurations": [
         {
-            "name": "CMake Debug",
+            "name": "Bazel C++20",
             "includePath": [
                 "${workspaceFolder}/include"
             ],
@@ -10,22 +10,6 @@
             "compilerPath": "/usr/bin/g++",
             "cppStandard": "c++20",
             "intelliSenseMode": "${default}",
-            "compileCommands": "${workspaceFolder}/build/debug/compile_commands.json",
-            "macFrameworkPath": [
-                "/System/Library/Frameworks",
-                "/Library/Frameworks"
-            ]
-        },
-        {
-            "name": "CMake Release",
-            "includePath": [
-                "${workspaceFolder}/include"
-            ],
-            "defines": [],
-            "compilerPath": "/usr/bin/g++",
-            "cppStandard": "c++20",
-            "intelliSenseMode": "${default}",
-            "compileCommands": "${workspaceFolder}/build/release/compile_commands.json",
             "macFrameworkPath": [
                 "/System/Library/Frameworks",
                 "/Library/Frameworks"

@@ -6,7 +6,8 @@ Unified multi-language project templates and scaffolding for ExoKomodo, consolid
 
 | Language | Directory | Highlights | License (Subdirectory) |
 | --- | --- | --- | --- |
-| C++20 | [`cpp/`](./cpp) | CMake + CMakePresets, Ninja, GTest via FetchContent, `clang-format`, examples & tests | MIT-0 |
+| C23 | [`c/`](./c) | Bazel 9 (Bzlmod), `-std=c2x` (`-Wall -Wextra -Wpedantic -Werror`), `asan`/`release` configs, `clang-format`, examples & tests | MIT-0 |
+| C++20 | [`cpp/`](./cpp) | Bazel 9 (Bzlmod), GoogleTest via Bzlmod, `-std=c++20`, `asan`/`release` configs, `clang-format`, examples & tests | MIT-0 |
 | Go | [`golang/`](./golang) | Go 1.25+, `cmd/` & `internal/` layout, Viper config, `golangci-lint`, `air` watch | CC0-1.0 |
 | Lua (LÖVE2D) | [`lua/`](./lua) | LÖVE2D 11.x+, `luacheck`, `busted` specs, `.love` packaging | CC0-1.0 |
 | Python | [`python/`](./python) | `pyproject.toml`, Typer + Uvicorn CLI, `pytest`, `mypy`, `flake8`, `black`, `isort` | CC0-1.0 |
@@ -27,7 +28,7 @@ Scaffold a new project from a template:
 make new LANG=<lang> NAME=<name> [DEST=<path>]
 ```
 
-- `LANG` (required): one of `cpp`, `golang`, `lua`, `python`, `rust`, `typescript`.
+- `LANG` (required): one of `c`, `cpp`, `golang`, `lua`, `python`, `rust`, `typescript`.
 - `NAME` (required): project name (alphanumeric, `.`, `_`, `-`).
 - `DEST` (optional): target directory path; defaults to `../$(NAME)`. Fails if `DEST` already exists.
 
@@ -45,6 +46,7 @@ make new LANG=python NAME=my-service DEST=/tmp/my-service
 
 `make new` copies the chosen template directory cleanly (including `.github/`, `.gitignore`, `.vscode/`, and formatter/linter configs), and safely rewrites text placeholders without modifying binary files:
 
+- **`c`**: Renames `include/template_c/` and `src/template_c/` to `<name_snake>/`; replaces `TEMPLATE_C` (`<NAME_UPPER>`), `template_c` (`<name_snake>`), and `template-c` (`<name_kebab>`).
 - **`cpp`**: Renames `include/template_cpp/` and `src/template_cpp/` to `<name_snake>/`; replaces `TEMPLATE_CPP` (`<NAME_UPPER>`), `template_cpp` (`<name_snake>`), and `template-cpp` (`<name_kebab>`) while preserving C++ `template <...>` keywords.
 - **`golang`**: Replaces `template-golang` (`<name_kebab>` in `go.mod` and Go imports), `template_golang` (`<name_snake>`), `Template Golang` (`<Name Title>`), and standalone `template` placeholders in community docs.
 - **`lua`**: Replaces `template-lua` (`<name_kebab>`), `template_lua` (`<name_snake>`), and `Template Lua` (`<Name Title>` in `README.md` and `src/conf.lua`).
@@ -56,4 +58,4 @@ After scaffolding, initialize a fresh Git repository inside the new project dire
 
 ## License
 
-The root repository tooling and documentation are licensed under the [MIT License](./LICENSE). Each template subdirectory retains its own `LICENSE` file (`MIT-0` for `cpp/`, `CC0-1.0` for all others) so scaffolded projects inherit the template's original license terms.
+The root repository tooling and documentation are licensed under the [MIT License](./LICENSE). Each template subdirectory retains its own `LICENSE` file (`MIT-0` for `c/` and `cpp/`, `CC0-1.0` for all others) so scaffolded projects inherit the template's original license terms.

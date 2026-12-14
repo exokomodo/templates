@@ -12,8 +12,8 @@ endif
 
 UNAME_S := $(shell uname -s)
 
-CMAKE_BUILD_TYPE ?= Debug
-CMAKE_PRESET := $(shell echo $(CMAKE_BUILD_TYPE) | tr '[:upper:]' '[:lower:]')
+# asan (debug + ASan/UBSan, the default) or release. See .bazelrc.
+CONFIG ?= asan
 
 .PHONY: setup
 setup: setup/hooks setup/tools ## Install all dependencies and development tools
@@ -30,14 +30,14 @@ ifeq ($(UNAME_S),Linux)
 	sudo apt-get install -y \
 		build-essential \
 		gdb \
-		cmake \
-		ninja-build \
 		clang-format
+	sudo curl -fsSL -o /usr/local/bin/bazel \
+		"https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-$$(dpkg --print-architecture)"
+	sudo chmod +x /usr/local/bin/bazel
 else ifeq ($(UNAME_S),Darwin)
 	xcode-select -p >/dev/null 2>&1 || xcode-select --install
 	brew install \
-		cmake \
-		ninja \
+		bazelisk \
 		clang-format
 else
 	echo "Unsupported OS: $(UNAME_S)"
@@ -46,7 +46,7 @@ endif
 
 .PHONY: build
 build: ## Build all targets
-	cmake --build --preset $(CMAKE_PRESET)
+	bazel build --config=$(CONFIG) //...
 
 .PHONY: check
 check: ## Check formatting (dry-run)
@@ -54,11 +54,7 @@ check: ## Check formatting (dry-run)
 
 .PHONY: clean
 clean: ## Remove build artifacts
-	cmake --build build/$(CMAKE_PRESET) --target clean
-
-.PHONY: configure
-configure: ## Configure CMake cache
-	cmake --preset $(CMAKE_PRESET)
+	bazel clean
 
 .PHONY: format
 format: ## Format all source files
@@ -66,14 +62,13 @@ format: ## Format all source files
 
 .PHONY: format/common
 format/common:
-	find . -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) \
-		-not -path "./build/*" \
+	find . \( -path "./bazel-*" -o -path "./.git" \) -prune -o \
+		-type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) \
 		-print0 | xargs -0 clang-format $(CLANG_FORMAT_OPTIONS)
 
 .PHONY: test
 test: ## Build and run all tests
-	cmake --build --preset $(CMAKE_PRESET)
-	ctest --preset $(CMAKE_PRESET)
+	bazel test --config=$(CONFIG) //...
 
 env-%: ## Verify a required environment variable is set
 	if [ -z "$($*)" ]; then \

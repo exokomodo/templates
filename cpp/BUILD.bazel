@@ -1,0 +1,11 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+load("//:defs.bzl", "TEMPLATE_CPP_COPTS")
+
+cc_library(
+    name = "template_cpp",
+    srcs = ["src/template_cpp/identity.cpp"],
+    hdrs = ["include/template_cpp/identity.hpp"],
+    copts = TEMPLATE_CPP_COPTS,
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)

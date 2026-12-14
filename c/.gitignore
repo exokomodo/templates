@@ -1,0 +1,45 @@
+# Custom
+/.cache
+/compile_commands.json
+/build
+/.ccls-cache
+
+# C
+
+## Prerequisites
+*.d
+
+## Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+## Linker output
+*.ilk
+*.map
+*.exp
+
+## Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+## Shared objects
+*.dll
+*.so
+*.so.*
+*.dylib
+
+## Executables
+*.exe
+*.out
+*.app
+
+## Debug files
+*.dSYM/
+*.pdb
+
+# Bazel
+/bazel-*

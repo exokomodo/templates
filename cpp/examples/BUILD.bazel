@@ -1,0 +1,9 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("//:defs.bzl", "TEMPLATE_CPP_COPTS")
+
+cc_binary(
+    name = "hello",
+    srcs = ["hello/main.cpp"],
+    copts = TEMPLATE_CPP_COPTS,
+    deps = ["//:template_cpp"],
+)

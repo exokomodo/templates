@@ -13,22 +13,26 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        build_type: [Debug, Release]
-    name: ci (${{ matrix.build_type }})
+        include:
+          - label: Debug
+            config: asan
+          - label: Release
+            config: release
+    name: ci (${{ matrix.label }})
     env:
-      CMAKE_BUILD_TYPE: ${{ matrix.build_type }}
+      CONFIG: ${{ matrix.config }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          make setup
-
-      - name: Configure
-        run: |
-          make configure
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@0.19.0
+        with:
+          bazelisk-cache: true
+          repository-cache: true
+          disk-cache: ${{ matrix.config }}
 
       - name: Build
         run: |
@@ -39,9 +43,9 @@ jobs:
           make test
 
       - name: Upload examples
-        if: matrix.build_type == 'Release'
+        if: matrix.config == 'release'
         uses: actions/upload-artifact@v4
         with:
           name: template-cpp-examples
           path: |
-            build/release/examples/examples.*
+            bazel-bin/examples/hello

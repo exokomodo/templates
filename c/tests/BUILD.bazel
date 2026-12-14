@@ -1,0 +1,9 @@
+load("@rules_cc//cc:defs.bzl", "cc_test")
+load("//:defs.bzl", "TEMPLATE_C_COPTS")
+
+cc_test(
+    name = "add_test",
+    srcs = ["add.test.c"],
+    copts = TEMPLATE_C_COPTS,
+    deps = ["//:template_c"],
+)

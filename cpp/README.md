@@ -1,13 +1,13 @@
 # template-cpp
 
-A minimal C++ library template.
+A minimal C++20 library template built with Bazel 9 (Bzlmod).
 
 ## Structure
 
-```
+```text
 include/template_cpp/   # Public headers
 src/template_cpp/       # Library sources
-tests/                  # Tests (GTest via FetchContent)
+tests/                  # Unit tests (GoogleTest via Bzlmod)
 examples/               # Usage examples
 ```
 
@@ -23,12 +23,12 @@ auto x = id(42); // 42
 ## Building
 
 ```sh
-make setup      # Install dependencies
-make configure  # Configure CMake
-make build      # Build the library
+make setup      # Install dependencies (bazelisk, clang-format) and git hooks
+make build      # Build library, tests, and examples (CONFIG=asan or release)
 make test       # Run tests
+bazel run //examples:hello
 ```
 
 ## License
 
-Apache-2.0 WITH LLVM-exception
+MIT No Attribution

@@ -3,7 +3,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 .SILENT:
 
-TEMPLATES := cpp golang lua python rust typescript
+TEMPLATES := c cpp golang lua python rust typescript
 DEST ?= ../$(NAME)
 
 define SCAFFOLD_PY
@@ -33,7 +33,15 @@ def rename_path(rel_src: str, rel_dst: str) -> None:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.move(src, dst)
 
-if lang == "cpp":
+if lang == "c":
+    rename_path("include/template_c", f"include/{name_snake}")
+    rename_path("src/template_c", f"src/{name_snake}")
+    replacements = [
+        ("TEMPLATE_C", name_upper),
+        ("template_c", name_snake),
+        ("template-c", name_kebab),
+    ]
+elif lang == "cpp":
     rename_path("include/template_cpp", f"include/{name_snake}")
     rename_path("src/template_cpp", f"src/{name_snake}")
     replacements = [

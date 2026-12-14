@@ -1,0 +1,15 @@
+test --test_output=errors
+
+# Treat external repository headers as system headers so first-party -Werror
+# stays focused on first-party C23 code.
+build --features=external_include_paths
+
+# Debug: -g plus AddressSanitizer + UndefinedBehaviorSanitizer.
+build:asan -c dbg --copt=-O1
+build:asan --features=asan --features=ubsan
+
+# Release.
+build:release -c opt
+
+# Share outputs across branches and clean builds.
+build --disk_cache=~/.cache/bazel-disk

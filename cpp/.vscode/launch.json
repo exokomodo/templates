@@ -5,16 +5,11 @@
             "name": "Debug",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${command:cmake.launchTargetPath}",
+            "program": "${workspaceFolder}/bazel-bin/examples/hello",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
-            "environment": [
-                {
-                    "name": "PATH",
-                    "value": "${env:PATH}:${command:cmake.launchTargetDirectory}"
-                }
-            ],
+            "environment": [],
             "externalConsole": false,
             "MIMode": "lldb",
             "osx": {
