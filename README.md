@@ -8,11 +8,11 @@ Unified multi-language project templates and scaffolding for ExoKomodo, consolid
 | --- | --- | --- | --- |
 | C23 | [`c/`](./c) | Bazel 9 (Bzlmod), `-std=c2x` (`-Wall -Wextra -Wpedantic -Werror`), `asan`/`release` configs, `clang-format`, examples & tests | MIT-0 |
 | C++20 | [`cpp/`](./cpp) | Bazel 9 (Bzlmod), GoogleTest via Bzlmod, `-std=c++20`, `asan`/`release` configs, `clang-format`, examples & tests | MIT-0 |
-| Go | [`golang/`](./golang) | Go 1.25+, `cmd/` & `internal/` layout, Viper config, `golangci-lint`, `air` watch | CC0-1.0 |
-| Lua (LÖVE2D) | [`lua/`](./lua) | LÖVE2D 11.x+, `luacheck`, `busted` specs, `.love` packaging | CC0-1.0 |
-| Python | [`python/`](./python) | `pyproject.toml`, Typer + Uvicorn CLI, `pytest`, `mypy`, `flake8`, `black`, `isort` | CC0-1.0 |
-| Rust | [`rust/`](./rust) | Rust 2024 edition, `Cargo.lock`, strict Clippy (`pedantic`), `rustfmt`, binary + library crate | CC0-1.0 |
-| TypeScript | [`typescript/`](./typescript) | Node 22+, Express 5, SQLite, Vitest, ESLint, Prettier, systemd + nginx deploy targets | CC0-1.0 |
+| Go | [`golang/`](./golang) | Go 1.25+, `cmd/` & `internal/` layout, Viper config, `golangci-lint`, `air` watch | MIT-0 |
+| Lua (LÖVE2D) | [`lua/`](./lua) | LÖVE2D 11.x+, `luacheck`, `busted` specs, `.love` packaging | MIT-0 |
+| Python | [`python/`](./python) | `pyproject.toml`, Typer + Uvicorn CLI, `pytest`, `mypy`, `flake8`, `black`, `isort` | MIT-0 |
+| Rust | [`rust/`](./rust) | Rust 2024 edition, `Cargo.lock`, strict Clippy (`pedantic`), `rustfmt`, binary + library crate | MIT-0 |
+| TypeScript | [`typescript/`](./typescript) | Node 22+, Express 5, SQLite, Vitest, ESLint, Prettier, systemd + nginx deploy targets | MIT-0 |
 
 ## Usage
 
@@ -58,4 +58,4 @@ After scaffolding, initialize a fresh Git repository inside the new project dire
 
 ## License
 
-The root repository tooling and documentation are licensed under the [MIT License](./LICENSE). Each template subdirectory retains its own `LICENSE` file (`MIT-0` for `c/` and `cpp/`, `CC0-1.0` for all others) so scaffolded projects inherit the template's original license terms.
+The root repository tooling and all code templates are licensed under [MIT No Attribution (MIT-0)](./LICENSE) (`Copyright 2026 ExoKomodo`), so scaffolded code projects inherit `MIT-0`. Non-code material and data produced by ExoKomodo are dedicated to the public domain under `CC0-1.0` per ExoKomodo organization policy.
