@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  merge_group:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Scaffold Smoke Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ""
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: golang/go.mod
+
+      - name: Scaffold all templates and check hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest_root="${RUNNER_TEMP}/scaffold-smoke"
+          rm -rf "$dest_root"
+          mkdir -p "$dest_root"
+          for lang in $(make list); do
+            make new LANG="$lang" NAME=sample-app DEST="$dest_root/$lang"
+            grep -q "MIT No Attribution" "$dest_root/$lang/LICENSE"
+            grep -q "@exokomodo/admins" "$dest_root/$lang/.github/CODEOWNERS"
+            if grep -q "template-$lang" "$dest_root/$lang/README.md"; then
+              echo "Leftover placeholder template-$lang in $lang/README.md" >&2
+              exit 1
+            fi
+          done
+
+      - name: Check scaffolded Rust project
+        working-directory: ${{ runner.temp }}/scaffold-smoke/rust
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - name: Check scaffolded Go project
+        working-directory: ${{ runner.temp }}/scaffold-smoke/golang
+        run: go test ./...
